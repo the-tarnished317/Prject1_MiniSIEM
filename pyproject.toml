@@ -1,0 +1,12 @@
+[project]
+name = "logy-mini-siem"
+version = "0.1.0"
+description = "Learning mini-SIEM for SSH and web access logs"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+include = ["logy*"]
