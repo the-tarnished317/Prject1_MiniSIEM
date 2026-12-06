@@ -1,0 +1,19 @@
+# Ngưỡng của các luật. Đây là giá trị khởi đầu, nên chỉnh theo kết quả đánh giá.
+# Muốn tắt một luật: thêm `enabled: false`.
+
+brute_force:
+  threshold: 5          # số lần đoán mật khẩu SSH thất bại (không tính publickey) ...
+  window_seconds: 60    # ... trong ngần này giây từ cùng một IP
+
+scanning:
+  threshold: 20         # số yêu cầu lỗi (404 hoặc dòng rác) ...
+  window_seconds: 60    # ... trong ngần này giây
+  count_parse_issues: true   # có tính dòng rác (bắt tay TLS, "-") không
+
+web_attack:
+  window_seconds: 60    # các yêu cầu tấn công cách nhau không quá ngần này giây gộp thành một Alert
+  ignore_404: true      # bỏ qua yêu cầu trả 404 (không chạm tới nội dung thật)
+
+success_after_failure:
+  min_failures: 3       # cần ít nhất ngần này lần thất bại ngay trước lần thành công
+  window_seconds: 300   # chỉ xét các lần thất bại trong ngần này giây gần nhất
