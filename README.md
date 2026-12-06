@@ -53,9 +53,9 @@ Các kiểu khác trong `logy/models.py`: `Alert` (kết quả của luật), `P
 - Đọc được hai kiểu giờ: syslog truyền thống (`Nov 28 10:02:11 ...`) và ISO 8601 (`2026-11-28T10:02:11+07:00 ...`).
 - Chỉ dòng `Failed`/`Accepted` tạo Event. Các dòng phụ của sshd (`pam_unix`, `Received disconnect`...) bị bỏ qua và được đếm.
 - Dòng `Invalid user ...` bị bỏ qua có chủ ý, vì sshd còn ghi `Failed password for invalid user ...` cho cùng lần thử; giữ cả hai sẽ đếm đôi.
-- Dòng `message repeated N times: [ ... ]` tạo một Event có `repeat_count = N`. **Giả định chưa kiểm chứng với log thật:** dòng gốc đã có riêng, N là số lần lặp bị gộp thêm. Hãy đối chiếu trước khi dựa vào số đếm.
+- Dòng `message repeated N times: [ ... ]` tạo một Event có `repeat_count = N`. **Giả định chưa kiểm chứng với log thật:** dòng gốc đã có riêng, N là số lần lặp bị gộp thêm. 
 
-**Giờ của syslog truyền thống cần hai giá trị bạn phải cung cấp**, vì dòng không ghi năm và múi giờ:
+**Giờ của syslog truyền thống cần hai giá trị tự cung**, vì dòng không ghi năm và múi giờ:
 
 - `default_year`: năm của dòng đầu tiên.
 - `assumed_timezone`: múi giờ thật của máy chủ (chạy `date +%z` trên máy đó). Mặc định là UTC, chỉ hợp cho dữ liệu thử.
@@ -87,7 +87,6 @@ Parser tự tăng năm khi tháng giảm từ 6 tháng trở lên so với dòng
 | `repeated_message` | dòng "repeated" không đọc được nội dung |
 | `invalid_event` | dữ liệu không qua kiểm tra của Event |
 
-Khi báo cáo kết quả, nên nêu số dòng bỏ qua cùng lý do, vì luật không nhìn thấy các dòng này (trừ `bad_request`/`bad_status` nếu dùng `on_issue`).
 
 ## Luật phát hiện
 
@@ -100,7 +99,7 @@ Mỗi luật nhận lần lượt Event (và `ParseIssue`) theo thứ tự thờ
 | `web_attack` | đường dẫn chứa mẫu SQLi, XSS hoặc path traversal sau khi giải mã URL (kể cả mã hóa hai lần và UTF-8 quá dài); bỏ qua yêu cầu trả 404 (đổi bằng `ignore_404`) | high |
 | `success_after_failure` | đăng nhập thành công bằng `password`/`keyboard_interactive` sau ≥ 3 lần thất bại cùng phương thức trong 300 giây | critical |
 
-Ngưỡng nằm trong `config/rules.yaml`. **Đây là giá trị khởi đầu, chưa có nguồn chuẩn**; hãy chọn lại bằng thực nghiệm (xem log thật, đo trên log có nhãn). Tên luật hoặc tham số gõ sai sẽ báo lỗi ngay.
+Ngưỡng nằm trong `config/rules.yaml`. **Đây là giá trị khởi đầu, chưa có nguồn chuẩn**; . Tên luật hoặc tham số gõ sai sẽ báo lỗi ngay.
 
 Chạy từ dòng lệnh:
 
